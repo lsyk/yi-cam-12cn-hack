@@ -1,0 +1,15 @@
+# Local user config(IP/WiFi/webhook URL 等),不进仓库
+sd/yi-hack.cfg
+
+# macOS
+.DS_Store
+._*
+
+# 本地测试日志
+*.log
+hack.log
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,22 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+This project (yi-cam-12cn-hack) is licensed under GPL-3.0 to remain
+compatible with the upstream binary `rtspsvrM` from fritz-smh/yi-hack
+which is also GPL-3.0.
+
+The full text of GPL-3.0 is available at:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+Bundled third-party files:
+- sd/rtspsvrM
+    Source: https://github.com/fritz-smh/yi-hack
+    License: GPL-3.0
+    Used as-is, unmodified.
+
+The original-author scripts and documentation in this repository are
+released under GPL-3.0 by the project author.

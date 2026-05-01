@@ -1,0 +1,43 @@
+# Yi cam SD-side hack 配置模板
+# 用法:复制为 yi-hack.cfg(同目录),按需修改
+#   cp yi-hack.cfg.example yi-hack.cfg
+# 改完直接保存到 SD 卡 /test/ 目录,重启摄像头生效
+
+# === RTSP 服务 ===
+RTSP_ENABLE=1                    # 0 = 不启动 rtspsvr
+RTSP_BIN=rtspsvrM                # 用哪个版本(K/M/I,放在 SD 卡 /test/ 下)
+
+# === 关原厂录像(省 TF 卡寿命!) ===
+# 1 = killall mp4record,关闭原厂持续录像 → TF 寿命可延 5-10 倍
+# 0 = 保留原厂行为(持续往 /home/hd1/record 写 mp4)
+DISABLE_RECORDING=1
+
+# === 关云端 ===
+# 1 = 启动后 kill 掉 cloud/cloudAPI/p2p_tnp,断绝外网回连
+# 0 = 保持原厂行为(App 还能用,但摄像头会持续连小蚁服务器)
+DISABLE_CLOUD=0
+
+# === 时区(影响 OSD 水印 + 日志时间) ===
+# POSIX 格式;中国是 "CST-8"(注意符号反过来)
+# 美西 PST: "PST8PDT,M3.2.0,M11.1.0"
+# 不设则保留原厂 /etc/TZ
+TIMEZONE=CST-8
+
+# === NTP 时间同步 ===
+NTP_ENABLE=1
+NTP_SERVERS="ntp.aliyun.com time.cloudflare.com pool.ntp.org"
+NTP_RESYNC_HOURS=24              # 每 N 小时重新同步一次(0 = 只开机同步一次)
+
+# === HTTP Webhook(代替 MQTT,用 /home/curl) ===
+# 摄像头启动 / 看门狗触发重启 时往这个 URL POST 一段 JSON
+# 不需要就留空
+# 例: WEBHOOK_URL="http://homeassistant.local:8123/api/webhook/yi-cam-events"
+WEBHOOK_URL=""
+
+# === 看门狗 ===
+WATCHDOG_ENABLE=1                # rtspsvr 挂了自动重启
+WATCHDOG_INTERVAL=15             # 检查间隔(秒)
+
+# === 日志 ===
+LOG_TRUNCATE=1                   # 每次开机清空 hack.log,防止无限增长
+LOG_MAX_LINES=2000               # 启动后日志超过这个行数会自动截断保留尾部

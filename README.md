@@ -52,17 +52,12 @@
 
 ```
 .
-├── sd/                          SD 卡 /test/ 目录的内容
-│   ├── equip_test.sh            启动钩子(piggyback 原厂 init.sh)
-│   ├── yi-hack.cfg.example      配置模板,首次使用复制为 yi-hack.cfg
-│   └── rtspsvrM                 ARM v5te 静态 RTSP 服务(GPL-3.0,fritz-smh/yi-hack)
-├── tools/                       Mac/Linux 本地辅助
-│   ├── deploy.sh                同步 sd/ → 挂载好的 SD 卡
-│   ├── connect.sh               一键 telnet 进去
-│   ├── snapshot.sh              ffmpeg 抓单帧 jpg
-│   └── tail-log.sh              远程跟 hack.log
-└── docs/
-    └── recovery.md              恢复原厂状态
+├── docs/
+│   └── recovery.md              恢复原厂状态
+└── sd/                          SD 卡 /test/ 目录的内容
+    ├── equip_test.sh            启动钩子(piggyback 原厂 init.sh)
+    ├── yi-hack.cfg.example      配置模板,首次使用复制为 yi-hack.cfg
+    └── rtspsvrM                 ARM v5te 静态 RTSP 服务(GPL-3.0,fritz-smh/yi-hack)
 ```
 
 ## 快速上手
@@ -91,11 +86,14 @@ curl -fsSLo sd/rtspsvrM \
   https://raw.githubusercontent.com/fritz-smh/yi-hack/master/sd/test/rtspsvrM
 ```
 
-### 4. 同步到 SD 卡
+### 4. 手动复制到 SD 卡
+
+将 sd/ 下所有文件复制到 SD 卡 /test/ 目录:
 
 ```bash
-# macOS,SD 卡默认挂在 /Volumes/NO NAME
-./tools/deploy.sh
+# macOS (SD 卡默认挂在 /Volumes/NO NAME)
+mkdir -p "/Volumes/NO NAME/test"
+cp sd/* "/Volumes/NO NAME/test/"
 diskutil eject "/Volumes/NO NAME"
 ```
 
@@ -112,7 +110,7 @@ diskutil eject "/Volumes/NO NAME"
 ### 6. 验证
 
 ```bash
-CAM_IP=192.168.x.x ./tools/connect.sh
+telnet 192.168.x.x
 # 进 shell 后:
 cat /home/hd1/test/hack.log    # 看启动流程
 date                            # 时区/NTP 是否生效
